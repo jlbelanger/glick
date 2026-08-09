@@ -14,25 +14,25 @@ class ActionTypeTest extends TestCase
 {
 	use RefreshDatabase;
 
-	protected $path = '/action-types';
+	protected string $path = '/action-types';
 
-	protected $user;
+	protected User $user;
 
-	protected $otherUser;
+	protected User $otherUser;
 
-	protected $actionType;
+	protected ActionType $actionType;
 
-	protected $actionTypeOptions;
+	protected ActionType $actionTypeOptions;
 
-	protected $actionTypeNumber;
+	protected ActionType $actionTypeNumber;
 
-	protected $actionTypeOtherUser;
+	protected ActionType $actionTypeOtherUser;
 
-	protected $optionA;
+	protected Option $optionA;
 
-	protected $optionB;
+	protected Option $optionB;
 
-	protected $action;
+	protected Action $action;
 
 	protected function setUp() : void
 	{

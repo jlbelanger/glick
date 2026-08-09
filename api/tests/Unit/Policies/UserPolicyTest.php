@@ -11,11 +11,11 @@ class UserPolicyTest extends TestCase
 {
 	use RefreshDatabase;
 
-	protected $policy;
+	protected UserPolicy $policy;
 
-	protected $user;
+	protected User $user;
 
-	protected $otherUser;
+	protected User $otherUser;
 
 	protected function setUp() : void
 	{

@@ -14,39 +14,39 @@ class ActionTest extends TestCase
 {
 	use RefreshDatabase;
 
-	protected $path = '/actions';
+	protected string $path = '/actions';
 
-	protected $user;
+	protected User $user;
 
-	protected $otherUser;
+	protected User $otherUser;
 
-	protected $actionType;
+	protected ActionType $actionType;
 
-	protected $actionTypeOptions;
+	protected ActionType $actionTypeOptions;
 
-	protected $actionTypeNumber;
+	protected ActionType $actionTypeNumber;
 
-	protected $actionTypeText;
+	protected ActionType $actionTypeText;
 
-	protected $actionTypeOtherUser;
+	protected ActionType $actionTypeOtherUser;
 
-	protected $optionA;
+	protected Option $optionA;
 
-	protected $optionB;
+	protected Option $optionB;
 
-	protected $optionOtherUser;
+	protected Option $optionOtherUser;
 
-	protected $action;
+	protected Action $action;
 
-	protected $actionOptions;
+	protected Action $actionOptions;
 
-	protected $actionNumber;
+	protected Action $actionNumber;
 
-	protected $actionText;
+	protected Action $actionText;
 
-	protected $actionOtherUser;
+	protected Action $actionOtherUser;
 
-	protected $actionWithEndDate;
+	protected Action $actionWithEndDate;
 
 	protected function setUp() : void
 	{

@@ -12,15 +12,15 @@ class ActionTypePolicyTest extends TestCase
 {
 	use RefreshDatabase;
 
-	protected $policy;
+	protected ActionTypePolicy $policy;
 
-	protected $user;
+	protected User $user;
 
-	protected $otherUser;
+	protected User $otherUser;
 
-	protected $actionTypeOwned;
+	protected ActionType $actionTypeOwned;
 
-	protected $actionTypeNotOwned;
+	protected ActionType $actionTypeNotOwned;
 
 	protected function setUp() : void
 	{
