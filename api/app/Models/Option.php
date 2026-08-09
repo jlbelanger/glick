@@ -16,52 +16,25 @@ class Option extends Model
 {
 	use HasFactory, Resource, SoftDeletes;
 
-	/**
-	 * The attributes that are mass assignable.
-	 *
-	 * @var array
-	 */
 	protected $fillable = [
 		'action_type_id',
 		'label',
 	];
 
-	/**
-	 * The attributes that should be cast.
-	 *
-	 * @var array
-	 */
 	protected $casts = [
 		'action_type_id' => 'integer',
 	];
 
-	// ========================================================================
-	// Attributes
-	// ========================================================================
-
-	/**
-	 * @return boolean
-	 */
 	public function getHasEventsAttribute() : bool
 	{
 		return $this->actions()->exists();
 	}
 
-	// ========================================================================
-	// JSON API
-	// ========================================================================
-
-	/**
-	 * @return array
-	 */
 	public function additionalAttributes() : array
 	{
 		return ['has_events'];
 	}
 
-	/**
-	 * @return array
-	 */
 	public function defaultFilter() : array
 	{
 		return [
@@ -71,9 +44,6 @@ class Option extends Model
 		];
 	}
 
-	/**
-	 * @return array
-	 */
 	public function rules() : array
 	{
 		return [
@@ -81,29 +51,16 @@ class Option extends Model
 		];
 	}
 
-	/**
-	 * @return array
-	 */
 	public function singularRelationships() : array
 	{
 		return ['action_type'];
 	}
 
-	// ========================================================================
-	// Relationships
-	// ========================================================================
-
-	/**
-	 * @return HasMany
-	 */
 	public function actions() : HasMany
 	{
 		return $this->hasMany(Action::class);
 	}
 
-	/**
-	 * @return BelongsTo
-	 */
 	public function actionType() : BelongsTo
 	{
 		return $this->belongsTo(ActionType::class);

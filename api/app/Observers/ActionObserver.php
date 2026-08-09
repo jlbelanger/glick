@@ -6,11 +6,7 @@ use App\Models\Action;
 
 class ActionObserver
 {
-	/**
-	 * @param  Action $record
-	 * @return void
-	 */
-	public function creating(Action $action)
+	public function creating(Action $action) : void
 	{
 		if (!$action->actionType) {
 			return;

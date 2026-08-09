@@ -23,11 +23,6 @@ class Action extends Model
 {
 	use HasFactory, Resource, SoftDeletes;
 
-	/**
-	 * The attributes that are mass assignable.
-	 *
-	 * @var array
-	 */
 	protected $fillable = [
 		'action_type_id',
 		'option_id',
@@ -37,23 +32,11 @@ class Action extends Model
 		'notes',
 	];
 
-	/**
-	 * The attributes that should be cast.
-	 *
-	 * @var array
-	 */
 	protected $casts = [
 		'action_type_id' => 'integer',
 		'option_id' => 'integer',
 	];
 
-	// ========================================================================
-	// JSON API
-	// ========================================================================
-
-	/**
-	 * @return array
-	 */
 	public function defaultFilter() : array
 	{
 		return [
@@ -63,17 +46,11 @@ class Action extends Model
 		];
 	}
 
-	/**
-	 * @return array
-	 */
 	public function defaultSort() : array
 	{
 		return ['-start_date'];
 	}
 
-	/**
-	 * @return array
-	 */
 	public function rules() : array
 	{
 		$actionType = $this->actionType;
@@ -110,29 +87,16 @@ class Action extends Model
 		return $rules;
 	}
 
-	/**
-	 * @return array
-	 */
 	public function singularRelationships() : array
 	{
 		return ['action_type', 'option'];
 	}
 
-	// ========================================================================
-	// Relationships
-	// ========================================================================
-
-	/**
-	 * @return BelongsTo
-	 */
 	public function actionType() : BelongsTo
 	{
 		return $this->belongsTo(ActionType::class);
 	}
 
-	/**
-	 * @return BelongsTo
-	 */
 	public function option() : BelongsTo
 	{
 		return $this->belongsTo(Option::class);

@@ -17,44 +17,21 @@ class User extends Authenticatable implements MustVerifyEmail
 {
 	use HasApiTokens, HasFactory, Notifiable, Resource, SoftDeletes;
 
-	/**
-	 * The attributes that are mass assignable.
-	 *
-	 * @var array<int, string>
-	 */
 	protected $fillable = [
 		'username',
 		'email',
 		'password',
 	];
 
-	/**
-	 * The attributes that should be hidden for serialization.
-	 *
-	 * @var array<int, string>
-	 */
 	protected $hidden = [
 		'password',
 		'remember_token',
 	];
 
-	/**
-	 * The attributes that should be cast.
-	 *
-	 * @var array<string, string>
-	 */
 	protected $casts = [
 		'email_verified_at' => 'datetime',
 	];
 
-	// ========================================================================
-	// JSON API
-	// ========================================================================
-
-	/**
-	 * @param  boolean $remember
-	 * @return array
-	 */
 	public function getAuthInfo(bool $remember) : array
 	{
 		return [
@@ -63,17 +40,11 @@ class User extends Authenticatable implements MustVerifyEmail
 		];
 	}
 
-	/**
-	 * @return array
-	 */
 	public function defaultSort() : array
 	{
 		return ['username'];
 	}
 
-	/**
-	 * @return array
-	 */
 	public function rules() : array
 	{
 		$rules = [
@@ -89,21 +60,11 @@ class User extends Authenticatable implements MustVerifyEmail
 		return $rules;
 	}
 
-	/**
-	 * @return array
-	 */
 	public function whitelistedAttributes() : array
 	{
 		return array_merge($this->fillable, ['password_confirmation']);
 	}
 
-	// ========================================================================
-	// Relationships
-	// ========================================================================
-
-	/**
-	 * @return HasMany
-	 */
 	public function actionTypes() : HasMany
 	{
 		return $this->hasMany(ActionType::class);

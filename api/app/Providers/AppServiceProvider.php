@@ -17,11 +17,6 @@ use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
-	/**
-	 * Bootstraps any application services.
-	 *
-	 * @return void
-	 */
 	public function boot() : void
 	{
 		$this->configureAuth();
@@ -51,11 +46,6 @@ class AppServiceProvider extends ServiceProvider
 		\App\Models\Action::observe(\App\Observers\ActionObserver::class);
 	}
 
-	/**
-	 * Registers any authentication / authorization services.
-	 *
-	 * @return void
-	 */
 	public function configureAuth() : void
 	{
 		// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed
@@ -101,12 +91,7 @@ class AppServiceProvider extends ServiceProvider
 		});
 	}
 
-	/**
-	 * Configures the rate limiters for the application.
-	 *
-	 * @return void
-	 */
-	protected function configureRateLimiting()
+	protected function configureRateLimiting() : void
 	{
 		RateLimiter::for('api', function (Request $request) {
 			if (app()->isLocal()) {
