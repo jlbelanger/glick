@@ -39,13 +39,13 @@ class ActionTypeTest extends TestCase
 		parent::setUp();
 		$this->user = User::factory()->create([]);
 		$this->otherUser = User::factory()->create(['email' => 'bar@example.com', 'username' => 'bar']);
-		$this->actionType = ActionType::factory()->create(['user_id' => $this->user->id]);
-		$this->actionTypeOptions = ActionType::factory()->create(['user_id' => $this->user->id]);
-		$this->actionTypeNumber = ActionType::factory()->create(['user_id' => $this->user->id, 'field_type' => 'number']);
-		$this->actionTypeOtherUser = ActionType::factory()->create(['user_id' => $this->otherUser->id]);
-		$this->optionA = Option::factory()->create(['action_type_id' => $this->actionTypeOptions->id, 'label' => 'A']);
-		$this->optionB = Option::factory()->create(['action_type_id' => $this->actionTypeOptions->id, 'label' => 'B']);
-		$this->action = Action::factory()->create(['action_type_id' => $this->actionTypeOptions->id, 'option_id' => $this->optionB]);
+		$this->actionType = ActionType::factory()->create(['user_id' => $this->user->getKey()]);
+		$this->actionTypeOptions = ActionType::factory()->create(['user_id' => $this->user->getKey()]);
+		$this->actionTypeNumber = ActionType::factory()->create(['user_id' => $this->user->getKey(), 'field_type' => 'number']);
+		$this->actionTypeOtherUser = ActionType::factory()->create(['user_id' => $this->otherUser->getKey()]);
+		$this->optionA = Option::factory()->create(['action_type_id' => $this->actionTypeOptions->getKey(), 'label' => 'A']);
+		$this->optionB = Option::factory()->create(['action_type_id' => $this->actionTypeOptions->getKey(), 'label' => 'B']);
+		$this->action = Action::factory()->create(['action_type_id' => $this->actionTypeOptions->getKey(), 'option_id' => $this->optionB]);
 	}
 
 	public function testIndex() : void
@@ -54,7 +54,7 @@ class ActionTypeTest extends TestCase
 		$response->assertExactJson([
 			'data' => [
 				[
-					'id' => (string) $this->actionType->id,
+					'id' => (string) $this->actionType->getKey(),
 					'type' => 'action-types',
 					'attributes' => [
 						'label' => 'Foo',
@@ -68,7 +68,7 @@ class ActionTypeTest extends TestCase
 					],
 				],
 				[
-					'id' => (string) $this->actionTypeOptions->id,
+					'id' => (string) $this->actionTypeOptions->getKey(),
 					'type' => 'action-types',
 					'attributes' => [
 						'label' => 'Foo',
@@ -82,7 +82,7 @@ class ActionTypeTest extends TestCase
 					],
 				],
 				[
-					'id' => (string) $this->actionTypeNumber->id,
+					'id' => (string) $this->actionTypeNumber->getKey(),
 					'type' => 'action-types',
 					'attributes' => [
 						'label' => 'Foo',
@@ -816,9 +816,9 @@ class ActionTypeTest extends TestCase
 	#[DataProvider('storeProvider')]
 	public function testStore(array $args) : void
 	{
-		$args['body'] = $this->replaceToken('%optionA.id%', (string) $this->optionA->id, $args['body']);
+		$args['body'] = $this->replaceToken('%optionA.id%', (string) $this->optionA->getKey(), $args['body']);
 		$response = $this->actingAs($this->user)->json('POST', $this->path . $args['params'], $args['body']);
-		$args['response'] = $this->replaceToken('%user_id%', (string) $this->user->id, $args['response']);
+		$args['response'] = $this->replaceToken('%user_id%', (string) $this->user->getKey(), $args['response']);
 		if (!empty($response['data']['id'])) {
 			$args['response'] = $this->replaceToken('%id%', $response['data']['id'], $args['response']);
 		}
@@ -870,8 +870,8 @@ class ActionTypeTest extends TestCase
 	#[DataProvider('showProvider')]
 	public function testShow(array $args) : void
 	{
-		$args['response'] = $this->replaceToken('%id%', (string) $this->actionType->id, $args['response']);
-		$response = $this->actingAs($this->user)->json('GET', $this->path . '/' . $this->{$args['key']}->id);
+		$args['response'] = $this->replaceToken('%id%', (string) $this->actionType->getKey(), $args['response']);
+		$response = $this->actingAs($this->user)->json('GET', $this->path . '/' . $this->{$args['key']}->getKey());
 		$response->assertExactJson($args['response']);
 		$response->assertStatus($args['code']);
 	}
@@ -1723,15 +1723,15 @@ class ActionTypeTest extends TestCase
 	public function testUpdate(array $args) : void
 	{
 		$tokens = [
-			'%actionType.id%' => (string) $this->actionType->id,
-			'%actionTypeNumber.id%' => (string) $this->actionTypeNumber->id,
-			'%actionTypeOptions.id%' => (string) $this->actionTypeOptions->id,
-			'%optionA.id%' => (string) $this->optionA->id,
-			'%optionB.id%' => (string) $this->optionB->id,
+			'%actionType.id%' => (string) $this->actionType->getKey(),
+			'%actionTypeNumber.id%' => (string) $this->actionTypeNumber->getKey(),
+			'%actionTypeOptions.id%' => (string) $this->actionTypeOptions->getKey(),
+			'%optionA.id%' => (string) $this->optionA->getKey(),
+			'%optionB.id%' => (string) $this->optionB->getKey(),
 		];
 		$args['body'] = $this->replaceTokens($tokens, $args['body']);
 		$args['response'] = $this->replaceTokens($tokens, $args['response']);
-		$response = $this->actingAs($this->user)->json('PUT', $this->path . '/' . $this->{$args['key']}->id . $args['params'], $args['body']);
+		$response = $this->actingAs($this->user)->json('PUT', $this->path . '/' . $this->{$args['key']}->getKey() . $args['params'], $args['body']);
 		if (!empty($response['data']['relationships']['options']['data'][0]['id'])) {
 			$args['response'] = $this->replaceToken('%option.id%', $response['data']['relationships']['options']['data'][0]['id'], $args['response']);
 		}
@@ -1765,7 +1765,7 @@ class ActionTypeTest extends TestCase
 	#[DataProvider('destroyProvider')]
 	public function testDestroy(array $args) : void
 	{
-		$response = $this->actingAs($this->user)->json('DELETE', $this->path . '/' . $this->{$args['key']}->id);
+		$response = $this->actingAs($this->user)->json('DELETE', $this->path . '/' . $this->{$args['key']}->getKey());
 		if ($args['response']) {
 			$response->assertExactJson($args['response']);
 			$response->assertStatus($args['code']);

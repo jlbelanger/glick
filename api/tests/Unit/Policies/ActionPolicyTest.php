@@ -19,10 +19,10 @@ class ActionPolicyTest extends TestCase
 		$this->policy = new ActionPolicy();
 		$this->user = User::factory()->create([]);
 		$this->otherUser = User::factory()->create(['email' => 'bar@example.com', 'username' => 'bar']);
-		$this->actionTypeOwned = ActionType::factory()->create(['user_id' => $this->user->id]);
-		$this->actionTypeNotOwned = ActionType::factory()->create(['user_id' => $this->otherUser->id]);
-		$this->actionOwned = Action::factory()->create(['action_type_id' => $this->actionTypeOwned->id]);
-		$this->actionNotOwned = Action::factory()->create(['action_type_id' => $this->actionTypeNotOwned->id]);
+		$this->actionTypeOwned = ActionType::factory()->create(['user_id' => $this->user->getKey()]);
+		$this->actionTypeNotOwned = ActionType::factory()->create(['user_id' => $this->otherUser->getKey()]);
+		$this->actionOwned = Action::factory()->create(['action_type_id' => $this->actionTypeOwned->getKey()]);
+		$this->actionNotOwned = Action::factory()->create(['action_type_id' => $this->actionTypeNotOwned->getKey()]);
 	}
 
 	public function testView() : void

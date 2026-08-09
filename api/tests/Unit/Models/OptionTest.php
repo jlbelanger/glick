@@ -16,13 +16,13 @@ class OptionTest extends TestCase
 	{
 		// With no actions.
 		$actionType = ActionType::factory()->create();
-		$option = Option::factory()->create(['action_type_id' => $actionType->id]);
+		$option = Option::factory()->create(['action_type_id' => $actionType->getKey()]);
 		$this->assertSame(false, $option->hasEvents);
 
 		// With action.
 		$action = Action::factory()->create([
-			'action_type_id' => $actionType->id,
-			'option_id' => $option->id,
+			'action_type_id' => $actionType->getKey(),
+			'option_id' => $option->getKey(),
 		]);
 		$this->assertSame(true, $option->hasEvents);
 	}

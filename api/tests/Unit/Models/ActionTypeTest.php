@@ -24,12 +24,12 @@ class ActionTypeTest extends TestCase
 		$this->assertSame(null, $actionType->inProgress);
 
 		// Continuous action type with no in-progress actions.
-		$option = Option::factory()->create(['action_type_id' => $actionType->id]);
+		$option = Option::factory()->create(['action_type_id' => $actionType->getKey()]);
 		$action = Action::factory()->create([
-			'action_type_id' => $actionType->id,
+			'action_type_id' => $actionType->getKey(),
 			'start_date' => '2001-02-03 04:05:06',
 			'end_date' => '2001-02-03 05:05:06',
-			'option_id' => $option->id,
+			'option_id' => $option->getKey(),
 		]);
 		$this->assertSame(null, $actionType->inProgress);
 
@@ -37,10 +37,10 @@ class ActionTypeTest extends TestCase
 		$action->end_date = null;
 		$action->save();
 		$this->assertSame([
-			'id' => (string) $action->id,
+			'id' => (string) $action->getKey(),
 			'start_date' => '2001-02-03 04:05:06',
 			'option' => [
-				'id' => (string) $option->id,
+				'id' => (string) $option->getKey(),
 				'type' => 'options',
 			],
 		], $actionType->inProgress);

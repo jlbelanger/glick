@@ -28,8 +28,8 @@ class ActionTypePolicyTest extends TestCase
 		$this->policy = new ActionTypePolicy();
 		$this->user = User::factory()->create([]);
 		$this->otherUser = User::factory()->create(['email' => 'bar@example.com', 'username' => 'bar']);
-		$this->actionTypeOwned = ActionType::factory()->create(['user_id' => $this->user->id]);
-		$this->actionTypeNotOwned = ActionType::factory()->create(['user_id' => $this->otherUser->id]);
+		$this->actionTypeOwned = ActionType::factory()->create(['user_id' => $this->user->getKey()]);
+		$this->actionTypeNotOwned = ActionType::factory()->create(['user_id' => $this->otherUser->getKey()]);
 	}
 
 	public function testView() : void

@@ -63,7 +63,7 @@ class ActionValueUpdateTest extends TestCase
 	public function testPasses(array $args) : void
 	{
 		$actionType = ActionType::factory()->create($args['actionType']);
-		$action = Action::factory()->create(['action_type_id' => $actionType->id]);
+		$action = Action::factory()->create(['action_type_id' => $actionType->getKey()]);
 		$rule = new ActionValueUpdate($action);
 		$output = $rule->passes('foo', $args['value']);
 		$this->assertSame($args['expected'], $output);
