@@ -2,7 +2,7 @@ import { Api, FormosaContext } from '@jlbelanger/formosa';
 import { NavLink, useLocation } from 'react-router';
 import Auth from './Utilities/Auth.js';
 import { errorMessageText } from './Utilities/Helpers.js';
-import Logo from '../svg/logo.svg?react'; // eslint-disable-line import/no-unresolved
+import Logo from '../svg/logo.svg?react';
 import { useContext } from 'react';
 
 export default function Header() {

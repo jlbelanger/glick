@@ -8,10 +8,15 @@ export const getYmdhmszFromLocalYmdhms = (ymdhms) => {
 	dateObject.setHours(ymdhms.substring(11, 13));
 	dateObject.setMinutes(ymdhms.substring(14, 16));
 	dateObject.setSeconds(ymdhms.substring(17, 19));
-	return dateObject.toISOString().substring(0, 19).replace('T', ' ');
+	return dateObject.toISOString()
+		.substring(0, 19)
+		.replace('T', ' ');
 };
 
-export const getCurrentYmdhmsz = () => new Date().toISOString().substring(0, 19).replace('T', ' ');
+export const getCurrentYmdhmsz = () => new Date()
+	.toISOString()
+	.substring(0, 19)
+	.replace('T', ' ');
 
 export const pad = (n, width = 2, z = '0') => {
 	z = z || '0';

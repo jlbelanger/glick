@@ -255,8 +255,8 @@ export default function View() {
 							setUnit(v);
 						}}
 						suffix={row.suffix}
-						toYmd={toYmd}
 						total={total}
+						toYmd={toYmd}
 						unit={unit}
 					/>
 				</>

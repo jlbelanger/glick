@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "064681b5b244b70232798588c1e0ac3f",
+    "content-hash": "dd09232fa186f64450eb7d4cd4feff92",
     "packages": [
         {
             "name": "brick/math",
@@ -6103,6 +6103,38 @@
             "time": "2025-04-30T06:54:44+00:00"
         },
         {
+            "name": "jlbelanger/ci",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:jlbelanger/ci.git",
+                "reference": "ee47ee8edbcf41b85ecdb8f6d72eb19e3bedcf78"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/jlbelanger/ci/zipball/ee47ee8edbcf41b85ecdb8f6d72eb19e3bedcf78",
+                "reference": "ee47ee8edbcf41b85ecdb8f6d72eb19e3bedcf78",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.4"
+            },
+            "require-dev": {
+                "squizlabs/php_codesniffer": "^4.0.4"
+            },
+            "default-branch": true,
+            "type": "library",
+            "license": [
+                "GPL-3.0-only"
+            ],
+            "description": "Code style guide.",
+            "support": {
+                "source": "https://github.com/jlbelanger/ci/tree/main",
+                "issues": "https://github.com/jlbelanger/ci/issues"
+            },
+            "time": "2026-11-30T00:20:09+00:00"
+        },
+        {
             "name": "mockery/mockery",
             "version": "1.6.12",
             "source": {
@@ -8041,6 +8073,7 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
+        "jlbelanger/ci": 20,
         "jlbelanger/tapioca": 20
     },
     "prefer-stable": true,
@@ -8049,5 +8082,5 @@
         "php": "^8.4"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

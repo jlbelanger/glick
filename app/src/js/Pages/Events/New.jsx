@@ -178,8 +178,8 @@ export default function New() {
 									<NewField
 										actionType={actionType}
 										inlineErrors={inlineErrors}
-										setInProgress={setInProgress}
 										setInlineErrors={setInlineErrors}
+										setInProgress={setInProgress}
 									/>
 								</div>
 								{inlineErrors[actionType.id] && <div className="formosa-field__error">{inlineErrors[actionType.id]}</div>}

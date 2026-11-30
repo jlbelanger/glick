@@ -1,9 +1,11 @@
 {
 	"scripts": {
+		"fix:prettier": "npx prettier --config node_modules/@jlbelanger/ci/.prettierrc . --write",
 		"lint": "npm run lint:prettier",
-		"lint:prettier": "npx prettier . --check"
+		"lint:prettier": "npx prettier --config node_modules/@jlbelanger/ci/.prettierrc . --check"
 	},
 	"devDependencies": {
-		"prettier": "^3.7.4"
+		"@jlbelanger/ci": "jlbelanger/ci#f6a26256b316bab34236580b0ee78648062249a3",
+		"prettier": "^3.10.1"
 	}
 }
