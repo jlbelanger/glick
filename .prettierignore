@@ -1,4 +1,5 @@
 api/vendor
 app/build
 app/cypress
+**/*.js
 **/*.jsx
