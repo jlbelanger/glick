@@ -16,6 +16,7 @@
 	"scripts": {
 		"start": "vite",
 		"build": "vite build",
+		"ci": "cp cypress.env.example.json cypress.env.json && npm run lint",
 		"lint": "npm run lint:css && npm run lint:js",
 		"lint:css": "npx stylelint 'src/css/**/*.css'",
 		"lint:js": "npx eslint .",
