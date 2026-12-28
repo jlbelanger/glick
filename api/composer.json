@@ -12,20 +12,20 @@
 		}
 	],
 	"require": {
-		"php": "^8.4",
-		"guzzlehttp/guzzle": "^7.10.0",
-		"jlbelanger/tapioca": "dev-main#418b42ba451045227a450b51ec45e4da4dac0662",
-		"laravel/framework": "^12.43.1",
-		"laravel/sanctum": "^4.2.1"
+		"php": "^8.6",
+		"guzzlehttp/guzzle": "^8.9.1",
+		"jlbelanger/tapioca": "dev-main#0909388f7b8f63f78e21f1023745bb3cb9716d73",
+		"laravel/framework": "^13.49.0",
+		"laravel/sanctum": "^4.5.0"
 	},
 	"require-dev": {
 		"fakerphp/faker": "^1.24.1",
-		"filp/whoops": "^2.18.4",
-		"jlbelanger/ci": "dev-main#ee47ee8edbcf41b85ecdb8f6d72eb19e3bedcf78",
-		"mockery/mockery": "^1.6.12",
-		"nunomaduro/collision": "^8.8.3",
-		"phpunit/phpunit": "^12.5.4",
-		"squizlabs/php_codesniffer": "^4.0.1"
+		"filp/whoops": "^2.19.5",
+		"jlbelanger/ci": "dev-main#186b0245d6b23da67936cdf4c595c3b4170018dd",
+		"mockery/mockery": "^1.6.15",
+		"nunomaduro/collision": "^8.10.0",
+		"phpunit/phpunit": "^13.5.6",
+		"squizlabs/php_codesniffer": "^4.0.4"
 	},
 	"autoload": {
 		"psr-4": {

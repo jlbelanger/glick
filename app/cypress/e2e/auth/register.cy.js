@@ -7,10 +7,10 @@ describe('register', () => {
 
 			cy.clearCookies();
 			cy.visit('/register');
-			cy.get('[name="username"]').type(Cypress.env('taken_username'));
+			cy.get('[name="username"]').type(Cypress.expose('taken_username'));
 			cy.get('[name="email"]').type(`foo+${Date.now()}@example.com`);
-			cy.get('[name="password"]').type(Cypress.env('default_password'));
-			cy.get('[name="password_confirmation"]').type(Cypress.env('default_password'));
+			cy.get('[name="password"]').type(Cypress.expose('default_password'));
+			cy.get('[name="password_confirmation"]').type(Cypress.expose('default_password'));
 			cy.get('[type="submit"]').click();
 			cy.wait('@register').its('response.statusCode').should('equal', 422);
 			cy.get('#username-error').invoke('text').should('equal', 'The username has already been taken.');
@@ -24,9 +24,9 @@ describe('register', () => {
 			cy.clearCookies();
 			cy.visit('/register');
 			cy.get('[name="username"]').type(`foo${Date.now()}`);
-			cy.get('[name="email"]').type(Cypress.env('taken_email'));
-			cy.get('[name="password"]').type(Cypress.env('default_password'));
-			cy.get('[name="password_confirmation"]').type(Cypress.env('default_password'));
+			cy.get('[name="email"]').type(Cypress.expose('taken_email'));
+			cy.get('[name="password"]').type(Cypress.expose('default_password'));
+			cy.get('[name="password_confirmation"]').type(Cypress.expose('default_password'));
 			cy.get('[type="submit"]').click();
 			cy.wait('@register').its('response.statusCode').should('equal', 422);
 			cy.get('#email-error').invoke('text').should('equal', 'The email has already been taken.');
@@ -42,8 +42,8 @@ describe('register', () => {
 			cy.visit('/register');
 			cy.get('[name="username"]').type(username);
 			cy.get('[name="email"]').type(`${username}@example.com`);
-			cy.get('[name="password"]').type(`${Cypress.env('default_password')}1`);
-			cy.get('[name="password_confirmation"]').type(`${Cypress.env('default_password')}2`);
+			cy.get('[name="password"]').type(`${Cypress.expose('default_password')}1`);
+			cy.get('[name="password_confirmation"]').type(`${Cypress.expose('default_password')}2`);
 			cy.get('[type="submit"]').click();
 			cy.wait('@register').its('response.statusCode').should('equal', 422);
 			cy.get('#password-error').invoke('text').should('equal', 'The password confirmation does not match.');
@@ -65,20 +65,20 @@ describe('register', () => {
 			cy.visit('/register');
 			cy.get('[name="username"]').type(username);
 			cy.get('[name="email"]').type(email);
-			cy.get('[name="password"]').type(Cypress.env('default_password'));
-			cy.get('[name="password_confirmation"]').type(Cypress.env('default_password'));
+			cy.get('[name="password"]').type(Cypress.expose('default_password'));
+			cy.get('[name="password_confirmation"]').type(Cypress.expose('default_password'));
 			cy.get('[type="submit"]').click();
 			cy.wait('@register').its('response.statusCode').should('equal', 204);
-			cy.location('pathname').should('eq', Cypress.env('public_path'));
+			cy.location('pathname').should('eq', Cypress.expose('public_path'));
 			cy.get('.formosa-alert--success').first().invoke('text')
 				.should('equal', `Check your email (${email}) to continue the registration process.`);
 
 			// Verify email.
 			// TODO: With expired token on page load.
 			// TODO: With expired token on submit.
-			cy.origin(Cypress.env('mail_url'), () => {
-				cy.visit(Cypress.env('mail_url'));
-				cy.contains(`[${Cypress.env('site_name')}] Verify Email Address`).click();
+			cy.origin(Cypress.expose('mail_url'), () => {
+				cy.visit(Cypress.expose('mail_url'));
+				cy.contains(`[${Cypress.expose('site_name')}] Verify Email Address`).click();
 				cy.get('#nav-plain-text-tab').click();
 				cy.get('[href*="/verify-email"]').invoke('attr', 'href');
 			}).then((verifyEmailUrl) => {
@@ -90,7 +90,7 @@ describe('register', () => {
 
 				// Login.
 				cy.get('[name="username"]').type(username);
-				cy.get('[name="password"]').type(Cypress.env('default_password'));
+				cy.get('[name="password"]').type(Cypress.expose('default_password'));
 				cy.get('[type="submit"]').click();
 				cy.wait('@login').its('response.statusCode').should('equal', 200);
 				cy.wait('@getActionTypes').its('response.statusCode').should('equal', 200);
@@ -102,7 +102,7 @@ describe('register', () => {
 				cy.get('.formosa-button--danger').contains('Delete account').click();
 				cy.get('dialog .formosa-button--danger').contains('Delete').click();
 				cy.wait('@deleteUser').its('response.statusCode').should('equal', 204);
-				cy.location('pathname').should('eq', Cypress.env('public_path'));
+				cy.location('pathname').should('eq', Cypress.expose('public_path'));
 			});
 		});
 	});
@@ -116,8 +116,8 @@ describe('register', () => {
 			cy.visit('/register');
 			cy.get('[name="username"]').type(username);
 			cy.get('[name="email"]').type(`${username}@example.com`);
-			cy.get('[name="password"]').type(Cypress.env('default_password'));
-			cy.get('[name="password_confirmation"]').type(Cypress.env('default_password'));
+			cy.get('[name="password"]').type(Cypress.expose('default_password'));
+			cy.get('[name="password_confirmation"]').type(Cypress.expose('default_password'));
 			cy.get('[type="submit"]').click();
 			cy.wait('@register').its('response.statusCode').should('equal', 500);
 			cy.get('.formosa-alert--error').invoke('text').should('equal', 'Error: Unable to connect to the server. Please try again later.');

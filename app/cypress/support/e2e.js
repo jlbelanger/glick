@@ -1,8 +1,8 @@
 import './commands.js';
 
 Cypress.Commands.add('login', (username = '', password = '') => {
-	username = username || Cypress.env('default_username');
-	password = password || Cypress.env('default_password');
+	username = username || Cypress.expose('default_username');
+	password = password || Cypress.expose('default_password');
 	cy.session([username, password], () => {
 		const timestamp = new Date().getTime();
 		cy.visit('/');
@@ -35,14 +35,14 @@ Cypress.Commands.add('register', (username = '', password = '') => {
 	cy.get('body')
 		.then(($body) => {
 			if ($body.find('.formosa-alert--error').length <= 0) {
-				cy.location('pathname').should('eq', Cypress.env('public_path'));
+				cy.location('pathname').should('eq', Cypress.expose('public_path'));
 				cy.get('.formosa-alert--success').first().invoke('text')
 					.should('equal', `Check your email (${email}) to continue the registration process.`);
 
 				// Verify email.
-				cy.origin(Cypress.env('mail_url'), () => {
-					cy.visit(Cypress.env('mail_url'));
-					cy.contains(`[${Cypress.env('site_name')}] Verify Email Address`).click();
+				cy.origin(Cypress.expose('mail_url'), () => {
+					cy.visit(Cypress.expose('mail_url'));
+					cy.contains(`[${Cypress.expose('site_name')}] Verify Email Address`).click();
 					cy.get('#nav-plain-text-tab').click();
 					cy.get('[href*="/verify-email"]').invoke('attr', 'href');
 				}).then((verifyEmailUrl) => {
@@ -52,7 +52,7 @@ Cypress.Commands.add('register', (username = '', password = '') => {
 
 					// Login.
 					cy.get('[name="username"]').type(username);
-					cy.get('[name="password"]').type(Cypress.env('default_password'));
+					cy.get('[name="password"]').type(Cypress.expose('default_password'));
 					cy.get('[type="submit"]').click();
 					cy.wait('@login').its('response.statusCode').should('equal', 200);
 				});

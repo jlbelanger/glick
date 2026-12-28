@@ -5,7 +5,7 @@
 		"lint:prettier": "npx prettier --config node_modules/@jlbelanger/ci/.prettierrc . --check"
 	},
 	"devDependencies": {
-		"@jlbelanger/ci": "jlbelanger/ci#f6a26256b316bab34236580b0ee78648062249a3",
-		"prettier": "^3.10.1"
+		"@jlbelanger/ci": "jlbelanger/ci#186b0245d6b23da67936cdf4c595c3b4170018dd",
+		"prettier": "^3.10.3"
 	}
 }

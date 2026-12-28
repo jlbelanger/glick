@@ -1,6 +1,6 @@
 describe('profile demo', () => {
 	beforeEach(() => {
-		cy.login(Cypress.env('demo_username'), Cypress.env('demo_password'));
+		cy.login(Cypress.expose('demo_username'), Cypress.expose('demo_password'));
 		cy.deleteAllData();
 	});
 
@@ -24,21 +24,21 @@ describe('profile demo', () => {
 			cy.get('#username-error').invoke('text').should('equal', 'The username field is prohibited.');
 			cy.reload();
 			cy.wait('@getUser').its('response.statusCode').should('equal', 200);
-			cy.get('[name="username"]').should('have.value', Cypress.env('demo_username'));
+			cy.get('[name="username"]').should('have.value', Cypress.expose('demo_username'));
 
 			// Change email.
-			cy.get('#current-password-email').clear().type(Cypress.env('demo_password'));
+			cy.get('#current-password-email').clear().type(Cypress.expose('demo_password'));
 			cy.get('[name="email"]').clear().type('newdemoemail@example.com');
 			cy.get('button').contains('Change email').click();
 			cy.wait('@changeEmail').its('response.statusCode').should('equal', 403);
 			cy.get('.formosa-alert--error').invoke('text').should('equal', 'Error: You do not have permission to update this record.');
 			cy.reload();
 			cy.wait('@getUser').its('response.statusCode').should('equal', 200);
-			cy.get('[name="email"]').should('have.value', Cypress.env('demo_email'));
+			cy.get('[name="email"]').should('have.value', Cypress.expose('demo_email'));
 
 			// Change password.
 			const password = 'newdemopassword';
-			cy.get('#current-password-password').clear().type(Cypress.env('demo_password'));
+			cy.get('#current-password-password').clear().type(Cypress.expose('demo_password'));
 			cy.get('#new_password').clear().type(password);
 			cy.get('#new_password_confirmation').clear().type(password);
 			cy.get('button').contains('Change password').click();
